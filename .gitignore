@@ -1,0 +1,17 @@
+# Build (Maven / IntelliJ)
+target/
+out/
+
+# IntelliJ
+.idea/workspace.xml
+.idea/artifacts/
+.idea/shelf/
+.idea/httpRequests/
+*.iml
+*.ipr
+*.iws
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

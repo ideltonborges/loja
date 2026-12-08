@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.ProdutoMemoriaRepository;
+import br.edu.ifto.web.dao.ProdutoDAO;
 import br.edu.ifto.web.model.ItemCarrinho;
 import br.edu.ifto.web.model.Produto;
 
@@ -18,7 +18,7 @@ import java.util.Optional;
 @WebServlet("/carrinho/itens")
 public class CarrinhoItemServlet extends HttpServlet {
 
-    private final ProdutoMemoriaRepository repository = new ProdutoMemoriaRepository();
+    private final ProdutoDAO  repository = new ProdutoDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

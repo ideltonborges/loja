@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.ProdutoMemoriaRepository;
+import br.edu.ifto.web.dao.ProdutoDAO;
 import br.edu.ifto.web.model.Produto;
 
 import javax.servlet.ServletException;
@@ -14,7 +14,7 @@ import java.util.List;
 @WebServlet("/produtos")
 public class ProdutoServlet extends HttpServlet {
 
-    private final ProdutoMemoriaRepository repository = new ProdutoMemoriaRepository();
+    private final ProdutoDAO  repository = new ProdutoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

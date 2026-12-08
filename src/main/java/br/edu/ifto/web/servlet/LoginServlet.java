@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.UsuarioMemoriaRepository;
+import br.edu.ifto.web.dao.UsuarioDAO;
 import br.edu.ifto.web.model.Usuario;
 
 import javax.servlet.ServletException;
@@ -15,7 +15,7 @@ import java.util.Optional;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    private final UsuarioMemoriaRepository repository = new UsuarioMemoriaRepository();
+    private final UsuarioDAO  repository = new UsuarioDAO ();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -32,7 +32,7 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String senha = request.getParameter("senha");
 
-        Optional<Usuario> usuarioOptional = repository.autencicar(email, senha);
+        Optional<Usuario> usuarioOptional = repository.autenticar(email, senha);
 
         if (usuarioOptional.isPresent()) {
             HttpSession session = request.getSession(true);
