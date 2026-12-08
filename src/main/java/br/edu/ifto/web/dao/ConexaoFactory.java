@@ -6,9 +6,11 @@ import java.sql.SQLException;
 
 public class ConexaoFactory {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/loja?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8";
-    private static final String USUARIO = "root";
-    private static final String SENHA = "senha";
+    private static final String URL = System.getenv().getOrDefault(
+            "DB_URL",
+            "jdbc:mysql://localhost:3306/loja?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8");
+    private static final String USUARIO = System.getenv().getOrDefault("DB_USER", "root");
+    private static final String SENHA = System.getenv().getOrDefault("DB_PASSWORD", "");
 
     private ConexaoFactory() {
     }
